@@ -1,0 +1,498 @@
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  position: fixed;        
+  top: 0;                 
+  left: 0;                
+  right: 0;               
+  z-index: 1000;  
+
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 32px;
+  background: #020617;
+
+}
+
+.navbar a {
+  color: #e5e7eb;
+  margin: 0 8px;
+  text-decoration: none;
+}
+
+.navbar nav button,
+.navbar .auth button,
+.navbar .logo {
+  background: transparent;
+  border: none;
+  color: #e5e7eb;
+  margin: 0 8px;
+  cursor: pointer;
+  font: inherit;
+}
+.navbar .logo {
+  font-weight: 600;
+}
+
+
+.navbar .auth button {
+  margin-left: 8px;
+}
+
+.page {
+  padding: 24px 32px;
+  flex: 1;
+}
+
+.hero {
+  padding: 32px;
+  border-radius: 16px;
+  color: white;
+  margin-bottom: 24px;
+}
+
+.footer {
+  padding: 12px 24px;
+  background: #020617;
+  text-align: center;
+  font-size: 14px;
+}
+
+.form {
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form input,
+.form textarea {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.form button {
+  padding: 10px;
+  border: none;
+  background: #0284c7;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #020617;
+  border: 1px solid #1f2937;
+}
+
+.chatbot {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 260px;
+  background: #020617;
+  border-radius: 12px;
+  border: 1px solid #1f2937;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid #1f2937;
+  font-size: 13px;
+}
+
+.chat-header button {
+  border: none;
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Closed state button */
+.chat-toggle-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 10px 14px;
+  background: #22c55e;
+  color: #020617;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+
+.chat-window {
+  max-height: 260px;
+  padding: 8px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.msg {
+  margin-bottom: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.msg.bot {
+  background: #0f172a;
+}
+
+.msg.user {
+  background: #0284c7;
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #1f2937;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 6px 8px;
+  border: none;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.chat-input button {
+  border: none;
+  background: #22c55e;
+  color: #020617;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+
+.section-block {
+  margin: 40px 0;
+  padding: 24px;
+  border-radius: 16px;
+  background: #020617;
+  border: 1px solid #1f2937;
+}
+.section-block h2 {
+  margin-top: 0;
+}
+
+
+/* About section */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 32px;
+  margin-top: 50px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.about-card {
+  background: #020617;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #1f2937;
+}
+
+.section-title {
+  text-align: center;
+  margin: 0 0 24px;
+  font-size: 28px;
+}
+
+/* Services list + detail pages */
+.btn-outline {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #22c55e;
+  color: #22c55e;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-outline:hover {
+  background: #22c55e;
+  color: #020617;
+}
+
+/* Service detail page me images ka layout */
+.detail-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.detail-images img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.detail-images img:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+/* Modal / lightbox */
+.image-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.image-modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.image-modal-content img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+}
+
+.image-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.9); /* dark navy */
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 32px;
+  text-align: center;
+  z-index: 10000;
+}
+
+
+/* Contact page layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr);
+  gap: 32px;
+}
+
+.contact-info {
+ display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 cards per row */
+  gap: 16px;
+}
+
+.contact-card {
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.contact-card h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #6b7280;
+}
+
+.contact-form .form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.btn-primary {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #0ea5e9;
+  color: #0b1120;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.btn-primary:hover {
+  background: #38bdf8;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+  .contact-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* footer */
+.footer {
+  margin-top: 40px;
+  padding: 16px 32px 12px;
+  background: #020617;
+  border-top: 1px solid #111827;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.footer-row {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-logo {
+  height: 40px;
+  display: block;
+}
+
+.footer-center {
+  text-align: center;
+  flex: 1;
+}
+
+.footer-center p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.footer-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 60px;
+}
+
+.footer-follow-label {
+  font-weight: 500;
+  color: #e5e7eb;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  color: #ffffff;        
+  font-size: 20px;       
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  color: #0ea5e9;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .footer-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-right {
+    justify-content: center;
+  }
+}
+
+
+.image-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.image-modal-content {
+  position: relative;
+  width: 90vw;      /* screen ka 90% */
+  height: 90vh;     /* screen ka 90% */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-modal-content img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;   /* puri image dikhe, crop na ho */
+
+}
